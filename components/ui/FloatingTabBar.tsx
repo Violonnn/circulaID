@@ -132,7 +132,9 @@ export default function FloatingTabBar({
               onLongPress={onLongPress}
               style={styles.tab}
             >
-              <Animated.View style={{ transform: [{ scale }, { translateY: lift }] }}>
+              <Animated.View
+                style={[styles.iconWrap, { transform: [{ scale }, { translateY: lift }] }]}
+              >
                 {options.tabBarIcon
                   ? options.tabBarIcon({ focused: isFocused, color: tint, size: 24 })
                   : null}
@@ -196,6 +198,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 3,
+  },
+  iconWrap: {
+    paddingTop: spacing.sm,
   },
   label: {
     fontSize: 11,
