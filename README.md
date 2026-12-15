@@ -1,50 +1,79 @@
-# Welcome to your Expo app 👋
+# CirculaID
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile application that connects individuals with local service providers, making it easier to discover skills, arrange services, and manage hiring requests in one place.
 
-## Get started
+CirculaID also gives service providers a platform to showcase their skills, communicate with potential clients, and build their professional reputation through customer reviews.
 
-1. Install dependencies
+## How It Works
 
-   ```bash
-   npm install
-   ```
+Imagine someone looking for a local service provider to repair a leaking sink.
 
-2. Start the app
+1. **Discover** — Browse available service providers, explore their skills, and review customer feedback.
+2. **Request** — Submit a hiring request with the required service details and location.
+3. **Coordinate** — Communicate directly with the service provider and agree on pricing.
+4. **Complete** — Confirm the completed work, generate a receipt, and leave a review.
 
-   ```bash
-   npx expo start
-   ```
+## Key Features
 
-In the output, you'll find options to open the app in a
+- **Dual-Role Accounts** — Switch between client and service provider views.
+- **Service Listings** — Publish skills and discover available services.
+- **Hiring Management** — Accept, decline, and monitor service requests.
+- **In-App Messaging** — Coordinate service details and negotiate pricing.
+- **AI-Generated Review Summaries** — Summarize customer feedback to help clients evaluate service providers.
+- **Transaction Management** — Simulate payments, confirm completed work, and generate digital receipts.
+- **Ratings and Reviews** — Share feedback and build service provider reputation.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Technology Stack
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Category | Technology |
+| --- | --- |
+| Mobile | React Native, Expo, Expo Router |
+| Language | TypeScript |
+| UI Components | React Native Paper |
+| Backend | Supabase, Edge Functions |
+| Database | PostgreSQL |
+| AI Integration | Google Gemini API |
 
-## Get a fresh project
+## Current Status
 
-When you're ready, run:
+The core service discovery, hiring, messaging, and review workflows have been implemented.
+
+Payment transactions currently use simulated funds to demonstrate the complete hiring and payment workflow without processing real money.
+
+## Development
+
+<details>
+<summary>Installation and Setup</summary>
+
+### Install dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Environment configuration
 
-## Learn more
+Create a local `.env` file in the project root.
 
-To learn more about developing your project with Expo, look at the following resources:
+```env
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Configure a Supabase development project using the database migrations available in this repository.
 
-## Join the community
+AI-powered features require the corresponding Supabase Edge Functions and a server-side Gemini API key.
 
-Join our community of developers creating universal apps.
+### Start the application
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm start
+```
+
+### Run lint checks
+
+```bash
+npm run lint
+```
+
+</details>
